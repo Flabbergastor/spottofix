@@ -1,0 +1,41 @@
+{
+  "name": "civicroute",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Civic issue triage and jurisdiction routing with PostGIS boundaries, pgvector ordinance RAG, semantic deduplication, and multi-agent Gemini dispatch.",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint",
+    "typecheck": "tsc --noEmit",
+    "seed:policies": "tsx scripts/seed-policies.ts"
+  },
+  "dependencies": {
+    "@google/genai": "^1.0.0",
+    "@supabase/supabase-js": "^2.49.0",
+    "ai": "^7.1.20",
+    "clsx": "^2.1.1",
+    "leaflet": "^1.9.4",
+    "motion": "^15.0.3",
+    "next": "^15.3.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "resend": "^4.1.2",
+    "tailwind-merge": "^3.7.3",
+    "zod": "^3.24.2"
+  },
+  "devDependencies": {
+    "@eslint/eslintrc": "^3.3.0",
+    "@tailwindcss/postcss": "^4.1.0",
+    "@types/leaflet": "^1.9.16",
+    "@types/node": "^22.0.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "eslint": "^9.0.0",
+    "eslint-config-next": "^15.3.0",
+    "tailwindcss": "^4.1.0",
+    "tsx": "^4.19.3",
+    "typescript": "^5.7.0"
+  }
+}

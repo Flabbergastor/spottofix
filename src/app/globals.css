@@ -1,0 +1,1896 @@
+@import "tailwindcss";
+@import "leaflet/dist/leaflet.css";
+
+:root,
+[data-theme="light"] {
+  --header-h: 70px;
+  --bg: #f7f5f0;
+  --surface: #ffffff;
+  --subtle: #ece8df;
+  --ink: #172026;
+  --muted: #49555d;
+  --border: #c6c1b5;
+  --border-strong: #736e63;
+  --brand: #145a46;
+  --brand-hover: #0f4636;
+  --brand-fg: #ffffff;
+  --mark-bg: #145a46;
+  --accent: #b83b17;
+  --accent-hover: #993012;
+  --accent-fg: #ffffff;
+  --city-bg: #e6f2ee;
+  --city-fg: #145a46;
+  --city-border: #b5d9cd;
+  --hoa-bg: #eaf0f5;
+  --hoa-fg: #2d3e4d;
+  --hoa-border: #c3d2df;
+  --dot-bg: #e8f1fa;
+  --dot-fg: #1b4d7a;
+  --dot-border: #bdd5ee;
+  --hazard-bg: #fff0eb;
+  --hazard-fg: #b83b17;
+  --hazard-border: #f0c2b4;
+  --urgent-bg: #fef5e7;
+  --urgent-fg: #8f5100;
+  --urgent-border: #e8cd9e;
+  --pending-bg: #f1f5f9;
+  --pending-fg: #334155;
+  --pending-border: #cbd5e1;
+  --pending-track: #e2e8f0;
+  --pending-bar: #475569;
+  --resolved-bg: #ecfdf5;
+  --resolved-fg: #065f46;
+  --resolved-border: #a7f3d0;
+  --progress-solid-bg: #9a5200;
+  --progress-solid-fg: #ffffff;
+  --resolved-solid-bg: #047857;
+  --resolved-solid-fg: #ffffff;
+  --glass-bg: rgba(255, 255, 255, 0.9);
+  --glass-border: rgba(23, 32, 38, 0.14);
+  --glass-rim: rgba(255, 255, 255, 0.92);
+  --glass-shadow: 0 10px 30px rgba(23, 32, 38, 0.1), 0 2px 6px rgba(23, 32, 38, 0.06);
+  --ring-stroke: rgba(20, 90, 70, 0.18);
+  --ring-dash: rgba(23, 32, 38, 0.16);
+  --dot-matrix: rgba(23, 32, 38, 0.11);
+  color-scheme: light;
+}
+
+[data-theme="dark"] {
+  --bg: #111518;
+  --surface: #1a2024;
+  --subtle: #232b30;
+  --ink: #f2efe9;
+  --muted: #a8b3ba;
+  --border: #374249;
+  --border-strong: #7d8c96;
+  --brand: #54c29e;
+  --brand-hover: #6cd4b2;
+  --brand-fg: #111518;
+  --mark-bg: #1c6e56;
+  --accent: #f07b56;
+  --accent-hover: #ff9472;
+  --accent-fg: #111518;
+  --city-bg: #122b23;
+  --city-fg: #6cd4b2;
+  --city-border: #245243;
+  --hoa-bg: #19242e;
+  --hoa-fg: #a8c4dc;
+  --hoa-border: #304354;
+  --dot-bg: #142435;
+  --dot-fg: #82bcee;
+  --dot-border: #294766;
+  --hazard-bg: #2e1812;
+  --hazard-fg: #ff9472;
+  --hazard-border: #613224;
+  --urgent-bg: #2b2110;
+  --urgent-fg: #f2b449;
+  --urgent-border: #594420;
+  --pending-bg: #1e293b;
+  --pending-fg: #cbd5e1;
+  --pending-border: #475569;
+  --pending-track: #334155;
+  --pending-bar: #94a3b8;
+  --resolved-bg: #0f2920;
+  --resolved-fg: #6ee7b7;
+  --resolved-border: #1d4d3d;
+  --progress-solid-bg: #f2b449;
+  --progress-solid-fg: #111518;
+  --resolved-solid-bg: #34d399;
+  --resolved-solid-fg: #111518;
+  --glass-bg: rgba(22, 28, 33, 0.9);
+  --glass-border: rgba(242, 239, 233, 0.16);
+  --glass-rim: rgba(255, 255, 255, 0.16);
+  --glass-shadow: 0 12px 34px rgba(0, 0, 0, 0.45), 0 2px 6px rgba(0, 0, 0, 0.3);
+  --ring-stroke: rgba(84, 194, 158, 0.24);
+  --ring-dash: rgba(242, 239, 233, 0.16);
+  --dot-matrix: rgba(242, 239, 233, 0.1);
+  color-scheme: dark;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-public-sans), system-ui, -apple-system, sans-serif;
+    background-color: var(--bg);
+    color: var(--ink);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--bg);
+    color: var(--ink);
+    font-size: 0.9375rem;
+    line-height: 1.5;
+    overflow-x: clip;
+  }
+
+  code,
+  pre,
+  .font-mono {
+    font-family: var(--font-ibm-plex-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+
+  a[href],
+  button:not(:disabled),
+  summary,
+  select:not(:disabled),
+  label[for],
+  input[type="checkbox"]:not(:disabled),
+  input[type="radio"]:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  [role="tab"]:not([aria-disabled="true"]),
+  [role="switch"]:not([aria-disabled="true"]) {
+    cursor: pointer;
+  }
+
+  button:disabled,
+  select:disabled,
+  input:disabled,
+  textarea:disabled {
+    cursor: not-allowed;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  input:not([type="checkbox"]):not([type="radio"]):focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: none;
+    border-color: var(--brand);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--brand) 24%, transparent);
+  }
+
+  ::selection {
+    background-color: var(--city-bg);
+    color: var(--city-fg);
+  }
+}
+
+/* View Transitions API circular radial wipe (@johuniq/animated-theme-toggle) */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-old(root) {
+  z-index: 1;
+}
+
+::view-transition-new(root) {
+  z-index: 9999;
+}
+
+/* Liquid-glass floating chrome (R-10 dose cap: strictly top nav & mobile bottom dock) */
+.cr-liquid-glass {
+  background-color: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  box-shadow: inset 0 1px 0 var(--glass-rim), 0 4px 16px rgba(0, 0, 0, 0.06);
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+}
+
+.cr-liquid-glass-scrolled {
+  background-color: rgba(255, 255, 255, 0.96);
+  border-color: rgba(23, 32, 38, 0.18);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.96), 0 10px 28px rgba(0, 0, 0, 0.14);
+}
+
+[data-theme="dark"] .cr-liquid-glass-scrolled {
+  background-color: rgba(18, 24, 28, 0.96);
+  border-color: rgba(242, 239, 233, 0.2);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 12px 32px rgba(0, 0, 0, 0.52);
+}
+
+/* Subtle printed topographic paper grain (R-07: unifies limestone & asphalt surfaces) */
+.cr-grain-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  pointer-events: none;
+  opacity: 0.032;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Global Topographic Contour Wallpaper + Lerped Mouse Light Reveal (R-07 / R-19) */
+.cr-topo-wallpaper {
+  --mx: 50vw;
+  --my: 35vh;
+  --mlight-opacity: 0;
+}
+
+.cr-topo-base {
+  color: var(--ink);
+  opacity: 0.045;
+}
+
+[data-theme="dark"] .cr-topo-base {
+  color: var(--ink);
+  opacity: 0.065;
+}
+
+.cr-topo-glow {
+  position: absolute;
+  inset: 0;
+  opacity: var(--mlight-opacity);
+  transition: opacity 360ms cubic-bezier(0.25, 1, 0.5, 1);
+  background: radial-gradient(
+      320px circle at var(--mx) var(--my),
+      rgba(20, 90, 70, 0.14),
+      transparent 100%
+    );
+}
+
+[data-theme="dark"] .cr-topo-glow {
+  background: radial-gradient(
+      320px circle at var(--mx) var(--my),
+      rgba(84, 194, 158, 0.2),
+      transparent 100%
+    );
+}
+
+.cr-topo-reveal {
+  position: absolute;
+  inset: 0;
+  color: var(--brand);
+  opacity: calc(var(--mlight-opacity) * 0.3);
+  transition: opacity 360ms cubic-bezier(0.25, 1, 0.5, 1);
+  mask-image: radial-gradient(
+    185px circle at var(--mx) var(--my),
+    #000 0%,
+    rgba(0, 0, 0, 0.5) 55%,
+    transparent 100%
+  );
+  -webkit-mask-image: radial-gradient(
+    185px circle at var(--mx) var(--my),
+    #000 0%,
+    rgba(0, 0, 0, 0.5) 55%,
+    transparent 100%
+  );
+}
+
+[data-theme="dark"] .cr-topo-reveal {
+  opacity: calc(var(--mlight-opacity) * 0.4);
+}
+
+@keyframes cr-topo-drift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-14px, 10px, 0) scale(1.028);
+  }
+}
+
+.cr-topo-drift {
+  transform: translate3d(0, 0, 0);
+}
+
+@media (hover: none), (pointer: coarse) {
+  .cr-topo-glow,
+  .cr-topo-reveal {
+    display: none;
+  }
+}
+
+/* Subtle coordinate dot field strictly inside the perspective survey hero frame */
+.cr-survey-dots {
+  background-image: radial-gradient(var(--dot-matrix) 1px, transparent 1px);
+  background-size: 24px 24px;
+  mask-image: radial-gradient(ellipse 72% 72% at 50% 50%, #000 25%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 72% 72% at 50% 50%, #000 25%, transparent 100%);
+}
+
+/* Crisp Intersection Observer scroll-triggered reveal (280ms, subtle 3px blur) */
+.cr-reveal-pending {
+  opacity: 0;
+  transform: translateY(8px);
+  filter: blur(3px);
+  transition: opacity 280ms cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms),
+    transform 280ms cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms),
+    filter 280ms cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms);
+  will-change: opacity, transform, filter;
+}
+
+.cr-reveal-visible {
+  opacity: 1;
+  transform: translateY(0);
+  filter: blur(0);
+}
+
+/* Cartographic Survey Motion Language (v3, unified physical metaphor) */
+@property --cr-sweep {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+@keyframes cr-sweep-draw {
+  from {
+    --cr-sweep: 0deg;
+  }
+  to {
+    --cr-sweep: 360deg;
+  }
+}
+
+.cr-sweep-border {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  border: 2px dashed var(--brand);
+  pointer-events: none;
+  -webkit-mask: conic-gradient(from -90deg, #000 var(--cr-sweep), transparent 0);
+  mask: conic-gradient(from -90deg, #000 var(--cr-sweep), transparent 0);
+  animation: cr-sweep-draw 650ms cubic-bezier(0.45, 0, 0.25, 1) forwards;
+}
+
+/* :has() spotlight dimming on scenario selector grid */
+.cr-scenario-grid:has([aria-pressed="true"]) > button:not([aria-pressed="true"]) {
+  filter: brightness(0.84) saturate(0.78);
+  transition: filter 300ms ease, transform 220ms cubic-bezier(0.25, 1, 0.5, 1),
+    border-color 200ms ease;
+}
+
+.cr-scenario-grid:has([aria-pressed="true"]) > button:not([aria-pressed="true"]):hover {
+  filter: brightness(0.96) saturate(0.95);
+}
+
+/* Overshoot badge pop (step completion & active scenario tag) */
+@keyframes cr-badge-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.3);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.cr-badge-pop {
+  animation: cr-badge-pop 260ms cubic-bezier(0.3, 1.5, 0.5, 1) forwards;
+}
+
+/* Tactile validation shake */
+@keyframes cr-shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-4px); }
+  45% { transform: translateX(4px); }
+  70% { transform: translateX(-3px); }
+  90% { transform: translateX(2px); }
+}
+
+.cr-shake {
+  animation: cr-shake 320ms ease;
+}
+
+/* SVG path draw-in via pathLength="1" */
+@keyframes cr-svg-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.cr-draw-path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: cr-svg-draw 720ms cubic-bezier(0.5, 0, 0.2, 1) forwards;
+}
+
+.cr-draw-margin {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: cr-svg-draw 950ms cubic-bezier(0.5, 0, 0.2, 1) 120ms forwards;
+}
+
+/* Scroll-scrubbed survey section seam */
+.cr-seam-line {
+  clip-path: inset(-4px calc((1 - var(--route-draw, 0)) * 100%) -4px 0);
+}
+
+/* Readiness slot-bridge horizontal stitch */
+.cr-slot-bridge {
+  clip-path: inset(0 100% 0 0);
+  transition: clip-path 600ms cubic-bezier(0.45, 0, 0.25, 1);
+}
+
+.cr-slot-bridge-active {
+  clip-path: inset(0 0 0 0);
+}
+
+/* Corner arrow diagonal nudge */
+.cr-arrow-glyph {
+  display: inline-block;
+  transition: transform 160ms ease;
+}
+
+.cr-arrow-nudge:hover .cr-arrow-glyph {
+  transform: translate(2px, -2px);
+}
+
+.cr-hero-title {
+  font-size: clamp(2.35rem, 1.45rem + 3.4vw, 4.15rem);
+  line-height: 0.98;
+  letter-spacing: -0.04em;
+}
+
+.cr-h1 {
+  font-size: clamp(1.75rem, 1.25rem + 1.9vw, 2.75rem);
+  line-height: 1.06;
+  letter-spacing: -0.03em;
+}
+
+.cr-h2 {
+  font-size: clamp(1.0625rem, 0.98rem + 0.3vw, 1.25rem);
+  line-height: 1.28;
+  letter-spacing: -0.015em;
+}
+
+.cr-index {
+  font-family: var(--font-ibm-plex-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+}
+
+.cr-tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+.cr-lift {
+  transition: transform 220ms cubic-bezier(0.25, 1, 0.5, 1),
+    border-color 200ms cubic-bezier(0.25, 1, 0.5, 1),
+    background-color 200ms cubic-bezier(0.25, 1, 0.5, 1),
+    color 200ms cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.cr-lift:hover:not(:disabled) {
+  transform: translateY(-2px);
+}
+
+.cr-lift:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+/* Smooth animated dock pill expansion */
+.cr-dock-pill {
+  transition: padding 260ms cubic-bezier(0.25, 1, 0.5, 1),
+    background-color 220ms cubic-bezier(0.25, 1, 0.5, 1),
+    color 220ms cubic-bezier(0.25, 1, 0.5, 1),
+    transform 200ms cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+/* Travelling pipeline connector beam (animated-beam) */
+@keyframes cr-beam-flow {
+  0% {
+    stroke-dashoffset: 180;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+.cr-beam-line {
+  stroke-dasharray: 26 154;
+  animation: cr-beam-flow 2.8s linear infinite;
+}
+
+.cr-beam-line-fast {
+  stroke-dasharray: 28 152;
+  animation: cr-beam-flow 1.35s linear infinite;
+}
+
+.cr-beam-paused {
+  animation-play-state: paused !important;
+}
+
+/* Travelling 1.5px border beam (border-beam, R-13 dose cap: 1 active element) */
+@property --cr-beam-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+@keyframes cr-border-beam-spin {
+  to {
+    --cr-beam-angle: 360deg;
+  }
+}
+
+.cr-border-beam {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1.5px;
+  pointer-events: none;
+  background: conic-gradient(
+    from var(--cr-beam-angle),
+    transparent 0deg,
+    transparent 245deg,
+    var(--brand) 305deg,
+    var(--accent) 345deg,
+    transparent 360deg
+  );
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0.35;
+  transition: opacity 260ms ease;
+}
+
+.group:hover > .cr-border-beam,
+.group:focus-within > .cr-border-beam {
+  opacity: 1;
+  animation: cr-border-beam-spin 4.2s linear infinite;
+}
+
+.leaflet-container {
+  font-family: var(--font-public-sans), system-ui, sans-serif;
+  z-index: 1;
+  background-color: var(--subtle);
+}
+
+[data-theme="dark"] .leaflet-tile-pane {
+  filter: brightness(0.84) contrast(1.06) saturate(0.82);
+}
+
+.leaflet-control-zoom a {
+  width: 36px !important;
+  height: 36px !important;
+  line-height: 36px !important;
+  background-color: var(--surface) !important;
+  color: var(--ink) !important;
+  border-color: var(--border) !important;
+}
+
+.leaflet-popup-content-wrapper {
+  background-color: var(--surface) !important;
+  color: var(--ink) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 10px !important;
+  box-shadow: 0 10px 24px rgba(23, 32, 38, 0.16) !important;
+}
+
+.leaflet-popup-tip {
+  background-color: var(--surface) !important;
+  border: 1px solid var(--border) !important;
+  box-shadow: none !important;
+}
+
+.leaflet-popup-content {
+  margin: 14px 40px 14px 14px !important;
+  min-width: 150px;
+}
+
+.leaflet-container a.leaflet-popup-close-button,
+.leaflet-popup-close-button {
+  top: 8px !important;
+  right: 8px !important;
+  width: 26px !important;
+  height: 26px !important;
+  padding: 0 !important;
+  line-height: 26px !important;
+  border-radius: 6px !important;
+  color: var(--muted) !important;
+  font-size: 18px !important;
+  font-weight: 500 !important;
+  text-decoration: none !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  transition: background-color 140ms ease, color 140ms ease;
+}
+
+.leaflet-container a.leaflet-popup-close-button:hover,
+.leaflet-popup-close-button:hover {
+  background-color: var(--subtle) !important;
+  color: var(--ink) !important;
+}
+
+/* Responsive Layout Breakpoints (<= 860px / 780px / 768px / 560px / 480px) */
+.cr-footer-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 2rem;
+}
+
+.cr-footer-cols {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+.cr-footer-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  text-decoration: none;
+}
+
+.cr-footer-link:hover,
+.cr-footer-link:focus-visible {
+  text-decoration: none;
+}
+
+/* #8 Footer link underline wipe (left-to-right 180ms) */
+.cr-footer-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 3px;
+  height: 1px;
+  background-color: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 180ms ease-out;
+}
+
+.cr-footer-link:hover::after,
+.cr-footer-link:focus-visible::after {
+  transform: scaleX(1);
+}
+
+.cr-steps-grid {
+  display: grid;
+  width: 100%;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  align-items: stretch;
+}
+
+.cr-steps-grid > * {
+  min-width: 0;
+  width: 100%;
+}
+
+/* Desktop navbar links: subtle translucent hover only on inactive items, never opaque over sliding pill */
+.cr-nav-link {
+  background-color: transparent;
+  transition: color 120ms ease;
+}
+
+.cr-nav-link:not([aria-current="page"]):hover {
+  background-color: color-mix(in srgb, var(--ink) 7%, transparent);
+}
+
+.cr-nav-link[aria-current="page"],
+.cr-nav-link[aria-current="page"]:hover {
+  background-color: transparent;
+  color: var(--brand-fg);
+  transition: color 120ms ease 40ms;
+}
+
+.cr-grid-even {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+@media (max-width: 860px) {
+  .cr-footer-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.75rem;
+  }
+}
+
+@media (max-width: 780px) {
+  .cr-steps-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .cr-grid-even,
+  .cr-grid-asymmetric {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 560px) {
+  .cr-footer-cols {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+  }
+
+  .cr-footer-link {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+  }
+}
+
+@media (max-width: 480px) {
+  .cr-btn {
+    white-space: normal;
+    text-align: center;
+  }
+}
+
+/* Micro-transition helpers for dynamic swaps and drawers */
+@keyframes cr-fade-swap {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.cr-fade-swap {
+  animation: cr-fade-swap 280ms cubic-bezier(0.25, 1, 0.5, 1) both;
+}
+
+@keyframes cr-drawer-in {
+  from {
+    opacity: 0;
+    transform: translateY(-8px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.cr-drawer-in {
+  transform-origin: top center;
+  animation: cr-drawer-in 220ms cubic-bezier(0.25, 1, 0.5, 1) both;
+}
+
+@keyframes cr-slide-in-right {
+  from {
+    opacity: 0;
+    transform: translateX(28px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.cr-slide-in-right {
+  animation: cr-slide-in-right 260ms cubic-bezier(0.25, 1, 0.5, 1) both;
+}
+
+@keyframes cr-backdrop-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.cr-backdrop-fade {
+  animation: cr-backdrop-fade 220ms ease-out both;
+}
+
+/* Masked hero line rise entrance */
+@keyframes cr-mask-rise {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+    filter: blur(5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+.cr-hero-line {
+  animation: cr-mask-rise 780ms cubic-bezier(0.22, 1, 0.36, 1) var(--hero-delay, 0ms) both;
+}
+
+/* Counter-rotating orbital rings behind the hero */
+@keyframes cr-orbit-spin-cw {
+  from {
+    transform: translate(-50%, -50%) scale(var(--ring-scale, 1)) rotate(0deg);
+  }
+  to {
+    transform: translate(-50%, -50%) scale(var(--ring-scale, 1)) rotate(360deg);
+  }
+}
+
+@keyframes cr-orbit-spin-ccw {
+  from {
+    transform: translate(-50%, -50%) scale(var(--ring-scale, 1)) rotate(360deg);
+  }
+  to {
+    transform: translate(-50%, -50%) scale(var(--ring-scale, 1)) rotate(0deg);
+  }
+}
+
+.cr-orbit-cw {
+  transform: translate(-50%, -50%) scale(var(--ring-scale, 1)) rotate(var(--ring-rot, 0deg));
+  transition: transform 140ms ease-out;
+  will-change: transform;
+}
+
+.cr-orbit-ccw {
+  transform: translate(-50%, -50%) scale(var(--ring-scale, 1)) rotate(var(--ring-rot, 0deg));
+  transition: transform 140ms ease-out;
+  will-change: transform;
+}
+
+/* Gentle continuous float for focal tiles & phone frames (paused at rest for R-19/R-39) */
+.cr-float-slow {
+  transform: translateY(0);
+}
+
+/* Diagonal sheen sweep for primary CTAs */
+.cr-btn-shimmer {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.cr-btn-shimmer::after {
+  content: "";
+  position: absolute;
+  inset: -40% auto -40% -65%;
+  width: 48%;
+  transform: skewX(-22deg) translateX(0);
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.28),
+    transparent
+  );
+  pointer-events: none;
+  transition: transform 620ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.cr-btn-shimmer:hover::after {
+  transform: skewX(-22deg) translateX(460%);
+}
+
+.cr-btn-shimmer:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+/* Crisp tab/panel entrance without blur */
+@keyframes cr-preview-enter {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.cr-preview-enter {
+  animation: cr-preview-enter 160ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Detected bounding box pop + gentle pulse ring */
+@keyframes cr-bbox-pop {
+  from {
+    opacity: 0;
+    transform: scale(1.14);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes cr-bbox-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(184, 59, 23, 0.42);
+  }
+  50% {
+    box-shadow: 0 0 0 7px rgba(184, 59, 23, 0);
+  }
+}
+
+.cr-bbox-enter {
+  animation: cr-bbox-pop 340ms cubic-bezier(0.3, 1.4, 0.5, 1) both,
+    cr-bbox-pulse 2.2s ease-in-out 360ms infinite;
+}
+
+/* Vertical scanner sweep over photo / loading cards */
+@keyframes cr-scan-sweep {
+  0% {
+    transform: translateY(-100%);
+  }
+  100% {
+    transform: translateY(420%);
+  }
+}
+
+.cr-scan-line {
+  position: absolute;
+  inset-inline: 0;
+  top: 0;
+  height: 26%;
+  pointer-events: none;
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    rgba(20, 90, 70, 0.24),
+    rgba(84, 194, 158, 0.48),
+    transparent
+  );
+  border-bottom: 2px solid var(--brand);
+  animation: cr-scan-sweep 1.55s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+/* Horizontal scanner progress bar for loading states */
+@keyframes cr-scan-bar {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(300%);
+  }
+}
+
+.cr-scan-bar {
+  position: relative;
+  overflow: hidden;
+  height: 3px;
+  border-radius: 9999px;
+  background-color: var(--subtle);
+}
+
+.cr-scan-bar::after {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  left: 0;
+  width: 34%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, transparent, var(--brand), var(--accent), transparent);
+  animation: cr-scan-bar 1.3s ease-in-out infinite;
+}
+
+/* Pointer-tracking spotlight hover glow for step cards */
+.cr-spotlight-card {
+  position: relative;
+  overflow: hidden;
+  --cx: 50%;
+  --cy: 50%;
+}
+
+.cr-spotlight-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 280ms ease;
+  background: radial-gradient(
+    260px circle at var(--cx) var(--cy),
+    rgba(20, 90, 70, 0.11),
+    transparent 72%
+  );
+}
+
+[data-theme="dark"] .cr-spotlight-card::before {
+  background: radial-gradient(
+    260px circle at var(--cx) var(--cy),
+    rgba(84, 194, 158, 0.16),
+    transparent 72%
+  );
+}
+
+.cr-spotlight-card:hover::before {
+  opacity: 1;
+}
+
+@media (hover: none), (pointer: coarse) {
+  .cr-spotlight-card::before {
+    display: none;
+  }
+}
+
+/* Brand mark hover micro-tilt (#2: 12deg + translateX(1px), 200ms spring) */
+.cr-logo-tilt {
+  transition: transform 200ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.group\/brand:hover .cr-logo-tilt {
+  transform: rotate(12deg) translateX(1px);
+}
+
+/* Progress fill bar for Install Guide steps */
+@keyframes cr-step-fill {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.cr-step-fill {
+  transform-origin: left center;
+  animation: cr-step-fill 3.2s linear both;
+}
+
+/* BeUI TextShimmer keyframes (defined globally to prevent duplicate style tags) */
+@keyframes beui-text-shimmer {
+  from {
+    background-position: 200% 0;
+  }
+  to {
+    background-position: -200% 0;
+  }
+}
+
+/* Shimmer loading skeleton (1200ms linear infinite) */
+@keyframes cr-shimmer-bg {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.cr-shimmer-skeleton {
+  background: linear-gradient(
+    90deg,
+    var(--subtle) 25%,
+    var(--surface) 50%,
+    var(--subtle) 75%
+  );
+  background-size: 200% 100%;
+  animation: cr-shimmer-bg 1200ms linear infinite;
+}
+
+/* 02 / ROUTING callout left border sweep */
+@keyframes cr-callout-sweep {
+  from {
+    transform: scaleY(0);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+
+.cr-callout-border {
+  position: relative;
+  padding-left: 12px;
+}
+
+.cr-callout-border::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  border-radius: 9999px;
+  background-color: var(--brand);
+  transform-origin: top;
+  animation: cr-callout-sweep 280ms ease-out 100ms both;
+}
+
+/* One-pass emerald laser scanline on photo upload / preset click */
+@keyframes cr-laser-sweep {
+  0% {
+    top: 0%;
+    opacity: 1;
+  }
+  80% {
+    top: 100%;
+    opacity: 1;
+  }
+  100% {
+    top: 100%;
+    opacity: 0;
+  }
+}
+
+.cr-laser-scan {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background-color: var(--brand);
+  pointer-events: none;
+  z-index: 15;
+  animation: cr-laser-sweep 830ms cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+.cr-laser-scan::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 2px;
+  height: 28px;
+  background: linear-gradient(to top, rgba(20, 90, 70, 0.28), transparent);
+}
+
+/* Autofill emerald border flash */
+@keyframes cr-autofill-glow {
+  0% {
+    box-shadow: 0 0 0 0px rgba(20, 90, 70, 0.45);
+    border-color: var(--brand);
+  }
+  50% {
+    box-shadow: 0 0 0 3px rgba(20, 90, 70, 0.22);
+    border-color: var(--brand);
+  }
+  100% {
+    box-shadow: 0 0 0 0px rgba(20, 90, 70, 0);
+  }
+}
+
+.cr-autofill-flash {
+  animation: cr-autofill-glow 400ms ease-out both;
+}
+
+@keyframes cr-autofill-text {
+  from {
+    opacity: 0.4;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.cr-autofill-text {
+  animation: cr-autofill-text 200ms ease-out both;
+}
+
+/* Voice note live 5-bar equalizer + button ripple */
+@keyframes cr-eq-bounce {
+  0% {
+    height: 4px;
+  }
+  100% {
+    height: 16px;
+  }
+}
+
+.cr-eq-bar {
+  display: inline-block;
+  width: 3px;
+  height: 6px;
+  border-radius: 999px;
+  background-color: currentColor;
+}
+
+@keyframes cr-voice-ring {
+  0% {
+    box-shadow: 0 0 0 0px rgba(184, 59, 23, 0.55);
+  }
+  100% {
+    box-shadow: 0 0 0 8px rgba(184, 59, 23, 0);
+  }
+}
+
+.cr-voice-ripple {
+  animation: cr-voice-ring 1200ms ease-out infinite;
+}
+
+/* Pipeline active step emerald pulse */
+@keyframes cr-stage-pulse {
+  0% {
+    box-shadow: 0 0 0 0px rgba(20, 90, 70, 0.35);
+  }
+  100% {
+    box-shadow: 0 0 0 8px rgba(20, 90, 70, 0);
+  }
+}
+
+.cr-stage-pulse {
+  animation: cr-stage-pulse 900ms ease-out infinite;
+}
+
+/* Leaflet pin drop & impact ripple */
+@keyframes cr-pin-drop-anim {
+  from {
+    transform: translateY(-28px);
+    opacity: 0.4;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.cr-pin-drop {
+  animation: cr-pin-drop-anim 360ms cubic-bezier(0.34, 1.45, 0.64, 1) both;
+}
+
+@keyframes cr-pin-ripple-anim {
+  0% {
+    transform: translate(-50%, -50%) scale(0.3);
+    opacity: 0.65;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(1.6);
+    opacity: 0;
+  }
+}
+
+.cr-pin-ripple {
+  position: absolute;
+  left: 50%;
+  top: 100%;
+  width: 42px;
+  height: 42px;
+  border-radius: 9999px;
+  border: 2px solid #b83b17;
+  pointer-events: none;
+  animation: cr-pin-ripple-anim 500ms ease-out 200ms forwards;
+  opacity: 0;
+}
+
+/* Map Pin <-> List Card hover lift */
+.civicroute-marker .cr-marker-inner {
+  transition: transform 180ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.civicroute-marker.cr-pin-lifted {
+  z-index: 900 !important;
+}
+
+.civicroute-marker.cr-pin-lifted .cr-marker-inner {
+  transform: translateY(-6px) scale(1.18);
+}
+
+/* Card terracotta outline flash when clicking map pin */
+@keyframes cr-card-flash-anim {
+  0% {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+    box-shadow: 0 0 0 4px rgba(184, 59, 23, 0.22);
+  }
+  100% {
+    outline: 2px solid transparent;
+    outline-offset: 2px;
+    box-shadow: 0 0 0 0 rgba(184, 59, 23, 0);
+  }
+}
+
+.cr-card-flash {
+  animation: cr-card-flash-anim 900ms ease-out both;
+}
+
+/* Quorum progress bar highlight sheen */
+@keyframes cr-bar-sheen-sweep {
+  0% {
+    transform: translateX(-140%) skewX(-20deg);
+  }
+  100% {
+    transform: translateX(460%) skewX(-20deg);
+  }
+}
+
+.cr-bar-sheen::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 36px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.35),
+    transparent
+  );
+  animation: cr-bar-sheen-sweep 500ms ease-out both;
+}
+
+/* Confirm button detent press */
+.cr-confirm-detent {
+  transition: transform 120ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 180ms ease,
+    border-color 180ms ease,
+    color 180ms ease;
+}
+
+.cr-confirm-detent:active:not(:disabled) {
+  transform: scale(0.94);
+}
+
+@keyframes cr-confirm-pop-anim {
+  0% { transform: scale(0.94); }
+  55% { transform: scale(1.03); }
+  100% { transform: scale(1); }
+}
+
+.cr-confirm-pop {
+  animation: cr-confirm-pop-anim 260ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Admin Resolved KPI emerald glow flash */
+@keyframes cr-kpi-flash-anim {
+  0% {
+    box-shadow: 0 0 0 0px rgba(4, 120, 87, 0.55);
+  }
+  45% {
+    box-shadow: 0 0 0 4px rgba(4, 120, 87, 0.38);
+  }
+  100% {
+    box-shadow: 0 0 0 0px rgba(4, 120, 87, 0);
+  }
+}
+
+.cr-kpi-flash {
+  animation: cr-kpi-flash-anim 720ms ease-out both;
+}
+
+/* Active boundary banner slide */
+@keyframes cr-boundary-slide {
+  from {
+    opacity: 0.2;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.cr-boundary-slide {
+  animation: cr-boundary-slide 220ms ease-out both;
+}
+
+/* Active ring scale-in for 02 / ROUTING cards */
+@keyframes cr-active-ring-in {
+  from {
+    opacity: 0;
+    transform: scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.cr-active-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  border: 2px solid var(--accent);
+  pointer-events: none;
+  animation: cr-active-ring-in 180ms ease-out both;
+}
+
+/* ===== 50 Micro-Interactions Suite (#1–#50) ===== */
+
+/* #1 Top route progress hairline */
+@keyframes cr-route-progress {
+  0% { transform: scaleX(0); opacity: 1; }
+  72% { transform: scaleX(0.85); opacity: 1; }
+  88% { transform: scaleX(1); opacity: 1; }
+  100% { transform: scaleX(1); opacity: 0; }
+}
+
+.cr-route-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  z-index: 70;
+  pointer-events: none;
+  background-color: var(--brand);
+  transform-origin: left;
+  animation: cr-route-progress 530ms cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+}
+
+/* #6 Scroll-to-top inner arrow hover nudge */
+.cr-btt-arrow {
+  transition: transform 140ms ease-out;
+}
+
+button:hover > .cr-btt-arrow {
+  transform: translateY(-2px);
+}
+
+/* #7 Primary button arrow nudge & tactile active press */
+.cr-cta-nudge .cr-cta-arrow {
+  display: inline-block;
+  transition: transform 160ms ease-out;
+}
+
+.cr-cta-nudge:hover .cr-cta-arrow {
+  transform: translateX(4px);
+}
+
+.cr-cta-nudge:active:not(:disabled) {
+  transform: translateY(1px) scale(0.985);
+  transition-duration: 80ms;
+}
+
+/* #11 Diamond spin-in & horizontal hairline expand */
+@keyframes cr-diamond-in {
+  from { transform: rotate(45deg); opacity: 0; }
+  to { transform: rotate(0deg); opacity: 1; }
+}
+
+.cr-diamond-spin {
+  animation: cr-diamond-in 240ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes cr-seam-hairline {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+.cr-seam-expand {
+  transform-origin: center;
+  animation: cr-seam-hairline 320ms ease-out both;
+}
+
+/* #12 Process card float & badge pop */
+.cr-process-card {
+  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 180ms ease;
+}
+
+.cr-process-card:hover {
+  transform: translateY(-4px);
+}
+
+.cr-process-badge {
+  transition: transform 220ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.cr-process-card:hover .cr-process-badge {
+  transform: translateY(-2px) scale(1.06);
+}
+
+/* #14 Active pill pop */
+@keyframes cr-active-pill-in {
+  from { opacity: 0; transform: scale(0.8); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.cr-active-pill-pop {
+  animation: cr-active-pill-in 180ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+/* #15 Closing CTA 3px top gradient edge shimmer */
+@keyframes cr-top-gradient-drift {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 100% 50%; }
+}
+
+.cr-cta-top-shimmer {
+  height: 3px;
+  background: linear-gradient(90deg, var(--brand), var(--accent), var(--brand));
+  background-size: 200% 100%;
+  animation: cr-top-gradient-drift 6000ms ease-in-out alternate infinite;
+}
+
+/* #16 Hero example row initial highlight wash */
+@keyframes cr-row-wash-fade {
+  0% { background-color: rgba(20, 90, 70, 0.12); }
+  100% { background-color: transparent; }
+}
+
+.cr-row-wash {
+  border-radius: 6px;
+  animation: cr-row-wash-fade 650ms ease-out 400ms both;
+}
+
+/* #17 Preset pill snap */
+.cr-preset-snap {
+  transition: transform 70ms ease-out, border-color 160ms ease, background-color 160ms ease, color 160ms ease, box-shadow 160ms ease;
+}
+
+.cr-preset-snap:active:not(:disabled) {
+  transform: scale(0.95);
+}
+
+.cr-preset-active-ring {
+  box-shadow: 0 0 0 1.5px var(--brand);
+}
+
+/* #18 Custom checkbox tick draw */
+.cr-check-box {
+  transition: transform 140ms cubic-bezier(0.34, 1.56, 0.64, 1), background-color 140ms ease, border-color 140ms ease;
+}
+
+.cr-check-path {
+  stroke-dasharray: 16;
+  stroke-dashoffset: 16;
+  transition: stroke-dashoffset 180ms ease-out;
+}
+
+.cr-check-path-on {
+  stroke-dashoffset: 0;
+}
+
+/* #19 Dropzone drag-over magnet */
+@keyframes cr-border-pulse {
+  0%, 100% { border-color: rgba(20, 90, 70, 0.5); }
+  50% { border-color: rgba(20, 90, 70, 1); }
+}
+
+.cr-dropzone-magnet {
+  background-color: rgba(20, 90, 70, 0.06);
+  border-style: dashed;
+  animation: cr-border-pulse 900ms ease-in-out infinite;
+}
+
+/* #21 Character limit shake */
+@keyframes cr-limit-shake-anim {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-3px); }
+  50% { transform: translateX(3px); }
+  75% { transform: translateX(-2px); }
+}
+
+.cr-limit-shake {
+  animation: cr-limit-shake-anim 220ms ease-out both;
+}
+
+/* #23 Leaflet polygon smooth fade */
+.leaflet-overlay-pane path {
+  transition: opacity 220ms ease-out, fill-opacity 220ms ease-out;
+}
+
+/* #24 Autocomplete dropdown unfold */
+@keyframes cr-dropdown-in {
+  from { opacity: 0; transform: translateY(-6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.cr-dropdown-unfold {
+  animation: cr-dropdown-in 160ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* #26 Find-office button loading sheen */
+@keyframes cr-loading-sheen-sweep {
+  0% { transform: translateX(-140%) skewX(-20deg); }
+  100% { transform: translateX(520%) skewX(-20deg); }
+}
+
+.cr-btn-loading-sheen {
+  position: relative;
+  overflow: hidden;
+}
+
+.cr-btn-loading-sheen::after {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  left: 0;
+  width: 40px;
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.28), transparent);
+  animation: cr-loading-sheen-sweep 1400ms linear infinite;
+}
+
+/* #27 Map filter select focus ring */
+.cr-filter-select {
+  transition: box-shadow 140ms ease-out, border-color 140ms ease-out;
+}
+
+.cr-filter-select:focus-visible {
+  outline: none;
+  border-color: var(--brand);
+  box-shadow: 0 0 0 3px rgba(20, 90, 70, 0.24);
+}
+
+/* #29 Marker cluster burst */
+@keyframes cr-marker-burst-in {
+  from { opacity: 0.3; transform: scale(0.6); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.cr-marker-burst {
+  animation: cr-marker-burst-in 260ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* #30 Active inspected map pin halo */
+@keyframes cr-pin-halo-pulse {
+  0% { transform: translate(-50%, -50%) scale(1); opacity: 0.45; }
+  100% { transform: translate(-50%, -50%) scale(1.35); opacity: 0; }
+}
+
+.civicroute-marker.cr-pin-active .cr-marker-inner {
+  transform: translateY(-4px);
+}
+
+.civicroute-marker.cr-pin-active::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 34px;
+  height: 34px;
+  border-radius: 9999px;
+  border: 2px solid var(--accent);
+  pointer-events: none;
+  animation: cr-pin-halo-pulse 2000ms ease-out infinite;
+}
+
+/* #35 Corridor hotspot row hover indicator */
+.cr-corridor-row {
+  position: relative;
+  overflow: hidden;
+}
+
+.cr-corridor-row::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background-color: var(--accent);
+  transform: translateX(-4px);
+  transition: transform 150ms ease-out;
+}
+
+.cr-corridor-row:hover::before,
+.cr-corridor-row[aria-pressed="true"]::before {
+  transform: translateX(0);
+}
+
+/* #36 Refresh spin */
+@keyframes cr-spin-360 {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.cr-refresh-spin {
+  animation: cr-spin-360 480ms cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+.cr-refresh-spin-once {
+  animation: cr-spin-360 480ms cubic-bezier(0.4, 0, 0.2, 1) 1;
+}
+
+/* #37 Tab count pop */
+@keyframes cr-count-pop-anim {
+  0% { transform: scale(1); }
+  45% { transform: scale(1.16); color: var(--brand); }
+  100% { transform: scale(1); }
+}
+
+.cr-count-pop {
+  display: inline-block;
+  animation: cr-count-pop-anim 220ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+/* #39 Empty state gentle float */
+@keyframes cr-empty-float-anim {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-5px); }
+}
+
+.cr-empty-float {
+  animation: cr-empty-float-anim 3600ms ease-in-out infinite;
+}
+
+/* #43 Toast countdown bar */
+@keyframes cr-toast-shrink {
+  from { transform: scaleX(1); }
+  to { transform: scaleX(0); }
+}
+
+.cr-toast-countdown {
+  transform-origin: left;
+  animation: cr-toast-shrink 3500ms linear forwards;
+}
+
+/* #46 Install active step left bar */
+@keyframes cr-install-bar-in {
+  from { transform: scaleY(0); }
+  to { transform: scaleY(1); }
+}
+
+.cr-install-active-bar {
+  position: relative;
+}
+
+.cr-install-active-bar::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 6px;
+  bottom: 6px;
+  width: 3px;
+  border-radius: 9999px;
+  background-color: var(--brand);
+  transform-origin: top;
+  animation: cr-install-bar-in 220ms ease-out both;
+}
+
+/* #48 Validation error shake & message slide */
+@keyframes cr-input-shake-anim {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-6px); }
+  40% { transform: translateX(6px); }
+  60% { transform: translateX(-4px); }
+  80% { transform: translateX(4px); }
+}
+
+.cr-input-shake {
+  animation: cr-input-shake-anim 260ms ease-out both;
+}
+
+@keyframes cr-err-slide {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.cr-error-slide {
+  animation: cr-err-slide 160ms ease-out both;
+}
+
+/* #50 Pipeline dashed arrow flow */
+@keyframes cr-pipe-dash {
+  from { stroke-dashoffset: 0; }
+  to { stroke-dashoffset: -16; }
+}
+
+.cr-pipe-arrow-flow {
+  animation: cr-pipe-dash 900ms linear infinite;
+}
+
+/* #38 Table row chevron nudge */
+.cr-row-chevron {
+  display: inline-block;
+  transition: transform 120ms ease-out;
+}
+
+tr:hover .cr-row-chevron {
+  transform: translateX(3px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .cr-reveal-pending,
+  .cr-reveal-visible {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+    transition: none !important;
+  }
+
+  .cr-beam-line,
+  .cr-beam-line-fast,
+  .cr-border-beam,
+  .cr-sweep-border,
+  .cr-badge-pop,
+  .cr-shake,
+  .cr-draw-path,
+  .cr-draw-margin,
+  .cr-fade-swap,
+  .cr-drawer-in,
+  .cr-slide-in-right,
+  .cr-backdrop-fade,
+  .cr-hero-line,
+  .cr-orbit-cw,
+  .cr-orbit-ccw,
+  .cr-float-slow,
+  .cr-preview-enter,
+  .cr-bbox-enter,
+  .cr-scan-line,
+  .cr-scan-bar::after,
+  .cr-topo-drift,
+  .cr-step-fill,
+  .beui-text-shimmer,
+  .cr-shimmer-skeleton,
+  .cr-callout-border::before,
+  .cr-laser-scan,
+  .cr-autofill-flash,
+  .cr-autofill-text,
+  .cr-eq-bar,
+  .cr-voice-ripple,
+  .cr-stage-pulse,
+  .cr-pin-drop,
+  .cr-pin-ripple,
+  .cr-card-flash,
+  .cr-bar-sheen::after,
+  .cr-confirm-pop,
+  .cr-kpi-flash,
+  .cr-boundary-slide,
+  .cr-active-ring,
+  .cr-route-bar,
+  .cr-diamond-spin,
+  .cr-seam-expand,
+  .cr-active-pill-pop,
+  .cr-cta-top-shimmer,
+  .cr-row-wash,
+  .cr-dropzone-magnet,
+  .cr-limit-shake,
+  .cr-dropdown-unfold,
+  .cr-btn-loading-sheen::after,
+  .cr-marker-burst,
+  .civicroute-marker.cr-pin-active::before,
+  .cr-refresh-spin,
+  .cr-refresh-spin-once,
+  .cr-count-pop,
+  .cr-empty-float,
+  .cr-toast-countdown,
+  .cr-install-active-bar::before,
+  .cr-input-shake,
+  .cr-error-slide,
+  .cr-pipe-arrow-flow {
+    animation: none !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 120ms !important;
+    transition-property: opacity, color, background-color, border-color !important;
+    animation-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .cr-btn-shimmer::after,
+  .cr-spotlight-card::before,
+  .cr-scan-line {
+    display: none !important;
+  }
+
+  .cr-sweep-border,
+  .cr-seam-line,
+  .cr-slot-bridge {
+    clip-path: none !important;
+    -webkit-mask: none !important;
+    mask: none !important;
+  }
+
+  .cr-topo-glow,
+  .cr-topo-reveal {
+    display: none !important;
+  }
+
+  .cr-draw-path,
+  .cr-draw-margin {
+    stroke-dashoffset: 0 !important;
+  }
+
+  .cr-scenario-grid:has([aria-pressed="true"]) > button:not([aria-pressed="true"]) {
+    filter: none !important;
+  }
+}
