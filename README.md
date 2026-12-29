@@ -1,4 +1,4 @@
-# CivicRoute
+# SpotToFix
 
 Photo-to-jurisdiction civic issue triage and routing anchored on Cumming, Forsyth County, and Metro Atlanta, GA (with Nominatim fallback for any US address).
 

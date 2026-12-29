@@ -214,7 +214,7 @@ export async function runPolicyAgent(params: {
     try {
       const result = await generateText({
         model: POLICY_MODEL_GATEWAY,
-        maxOutputTokens: 320,
+        maxOutputTokens: 800,
         output: Output.object({ schema: PolicyRoutingOutputSchema }),
         prompt,
       });
@@ -235,7 +235,7 @@ export async function runPolicyAgent(params: {
       model: POLICY_MODEL_DIRECT,
       contents: [{ role: "user", parts: [{ text: prompt }] }],
       config: {
-        maxOutputTokens: 320,
+        maxOutputTokens: 800,
         responseMimeType: "application/json",
         responseSchema: {
           type: Type.OBJECT,

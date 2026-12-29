@@ -7,7 +7,7 @@ export interface GeocodedPlace {
   lng: number;
 }
 
-const USER_AGENT = "CivicRoute-ForgeHacks/0.1 (civic-routing-mvp)";
+const USER_AGENT = "SpotToFix/1.0 (us-civic-routing)";
 
 export async function reverseGeocode(lat: number, lng: number): Promise<GeocodedPlace | null> {
   const controller = new AbortController();

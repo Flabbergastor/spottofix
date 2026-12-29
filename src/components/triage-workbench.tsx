@@ -695,7 +695,7 @@ export function TriageWorkbench() {
               typeof basePayload.to === "string"
                 ? basePayload.to
                 : triageResult.contact_endpoint,
-            subject: `[CivicRoute ${formatSeverityLabel(activeSeverity)}] ${finalTitle}`,
+            subject: `[SpotToFix ${formatSeverityLabel(activeSeverity)}] ${finalTitle}`,
             body: finalMessage,
             ccr_citations: triageResult.cited_clauses.map((c) => c.code_ref),
             priority: activeSeverity,
@@ -822,7 +822,7 @@ export function TriageWorkbench() {
             Report a local issue
           </h1>
           <p className="max-w-2xl text-sm text-[var(--muted)]">
-            Add a photo of the problem and confirm the location pin. CivicRoute checks
+            Add a photo of the problem and confirm the location pin. SpotToFix checks
             which local office handles it and prepares your report.
           </p>
         </div>
@@ -1493,7 +1493,7 @@ export function TriageWorkbench() {
                   </span>
                   <span>
                     <strong className="text-[var(--ink)]">See who handles it.</strong>{" "}
-                    CivicRoute identifies whether it belongs to your city, county, state DOT, a utility, or your HOA anywhere in the US.
+                    SpotToFix identifies whether it belongs to your city, county, state DOT, a utility, or your HOA anywhere in the US.
                   </span>
                 </li>
                 <li className="flex items-start gap-3">
@@ -1540,7 +1540,7 @@ export function TriageWorkbench() {
                       const remaining = Math.max(0, (dispatchReceipt.threshold || 3) - 1);
                       return `It is now visible within 50 miles on the map and Activity page. Once ${remaining} more ${
                         remaining === 1 ? "neighbor confirms" : "neighbors confirm"
-                      } it, CivicRoute automatically sends it to ${dispatchReceipt.entityName}.`;
+                      } it, SpotToFix automatically sends it to ${dispatchReceipt.entityName}.`;
                     })()
                   : dispatchReceipt.autoDispatched
                     ? dispatchReceipt.deliveryMode === "brevo_live" ||
@@ -1548,7 +1548,7 @@ export function TriageWorkbench() {
                       ? "The dispatch email (with one-click status links) has been sent and logged in Activity."
                       : "The dispatch record is now logged in Activity > Sent reports."
                     : dispatchReceipt.mode === "merged"
-                      ? "Your photo was added as supporting evidence. Once this report reaches its local confirmation threshold, CivicRoute sends it automatically."
+                      ? "Your photo was added as supporting evidence. Once this report reaches its local confirmation threshold, SpotToFix sends it automatically."
                       : "Review competing owners inside Activity > Boundary review."}
               </p>
               <div className="flex flex-wrap gap-2 pt-1">

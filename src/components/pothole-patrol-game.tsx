@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 
-const BEST_SCORE_KEY = "civicroute:road-crew-best";
+const BEST_SCORE_KEY = "spottofix:road-crew-best";
 
 interface ThemePalette {
   bg: string;
@@ -378,7 +378,7 @@ export function PotholePatrolGame({
         ctx.restore();
       }
 
-      // CivicRoute utility truck
+      // SpotToFix utility truck
       const ty = s.truckY;
       ctx.save();
       ctx.translate(truckX, ty);

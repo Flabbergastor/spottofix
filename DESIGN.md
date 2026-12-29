@@ -1,9 +1,9 @@
-# CivicRoute Design System (`DESIGN.md`)
+# SpotToFix Design System (`DESIGN.md`)
 
 **Design Read:** Reading this as a flagship civic issue triage and spatial routing web app for Cumming, Forsyth County, and Metro Atlanta residents and hackathon judges, combining a **Municipal Wayfinding** identity with unified **Cartographic Survey & Wayfinding Vector** motion choreography, dial `ENERGY 3 / RHYTHM 3 / MOTION 3`.
 
 ## Identity
-- **Product Name:** CivicRoute
+- **Product Name:** SpotToFix
 - **Tagline:** One photo. The exact desk.
 - **Logo Mark:** A 3-way route-fork inside a US street-sign rounded shield. The straight center arrow represents City/County 311, the left fork represents HOA/private community routing, and the right fork represents GDOT/Utility routing. The signal vermilion node marks the intake triage junction.
 - **Voice & Copy (`R-02`, `R-16`, `R-38`):** Direct, civic-plain English. Zero em dashes, zero buzzwords, zero fabricated metrics or testimonials, honest setup banner when env keys are unset, explicit demonstration labels on sample photos and HOA demo zones.
@@ -39,4 +39,4 @@ Active palette stays within 2 core colors (Street-Sign Green + Neutral Limestone
 - **Why limestone + street-sign green + vermilion:** Grounds modern `21st.dev` motion and floating chrome in unmistakable US municipal signage rather than generic dark-indigo AI palettes.
 - **Why liquid glass on nav chrome only:** Visually separates persistent navigation over scrolling maps and multiplane planes without sacrificing contrast inside forms or JSON payloads.
 - **Why 0.8s ease-out scroll reveals:** Smooth, calm settle-in rhythm guides reading flow down from the hero into the field scenarios and triage workbench.
-- **Why multiplane hero cards:** Immediately demonstrates CivicRoute's 3-layer systems engineering (PostGIS boundary -> Gemini Vision bbox -> Open311/CC&R payload) before the user even scrolls.
+- **Why multiplane hero cards:** Immediately demonstrates SpotToFix's 3-layer systems engineering (PostGIS boundary -> Gemini Vision bbox -> Open311/CC&R payload) before the user even scrolls.

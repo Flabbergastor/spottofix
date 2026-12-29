@@ -101,10 +101,10 @@ export function PrivacyAndTechPage() {
       <section className="flex flex-col gap-3 border-b border-[var(--border)] pb-5 sm:flex-row sm:items-end sm:justify-between">
         <div className="space-y-1.5">
           <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-[var(--ink)]">
-            Privacy &amp; how CivicRoute works
+            Privacy &amp; how SpotToFix works
           </h1>
           <p className="max-w-2xl text-sm text-[var(--muted)]">
-            See what CivicRoute collects, what stays on your device, and switch to Technical
+            See what SpotToFix collects, what stays on your device, and switch to Technical
             details to inspect how routing runs.
           </p>
         </div>
@@ -196,7 +196,7 @@ export function PrivacyAndTechPage() {
               <p className="text-sm text-[var(--muted)] leading-relaxed">
                 You choose what to submit: a photo of the issue (resized inside your browser
                 before upload), an optional written or voice-dictated description, and a
-                street address or map pin. CivicRoute does not require an account, login,
+                street address or map pin. SpotToFix does not require an account, login,
                 email address, or phone number.
               </p>
             </article>
@@ -261,7 +261,7 @@ export function PrivacyAndTechPage() {
                 documents.
               </li>
               <li>
-                Service providers used by CivicRoute include Supabase (database storage),
+                Service providers used by SpotToFix include Supabase (database storage),
                 Google Gemini API and Vercel AI Gateway (image and text classification),
                 OpenStreetMap / Nominatim (map tiles and address lookup), and optional Brevo
                 email delivery when configured.

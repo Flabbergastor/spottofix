@@ -53,7 +53,7 @@ export async function maybeAutoDispatchTicket(
       ? payloadObj.to
       : typeof payloadObj.recipient === "string"
         ? payloadObj.recipient
-        : "office@civicroute.local";
+        : "office@spottofix.local";
 
   const delivery = await sendDispatchEmail({
     ticketId: updated.id,

@@ -155,7 +155,7 @@ export function PerspectiveMultiplaneHero() {
           >
             Not sure whether a pothole, broken neighborhood gate, or highway guardrail
             belongs to your city, county, state DOT, utility, or HOA? Share a photo and
-            location pin anywhere in the US, and CivicRoute prepares the report for the
+            location pin anywhere in the US, and SpotToFix prepares the report for the
             office that maintains that spot.
           </p>
 

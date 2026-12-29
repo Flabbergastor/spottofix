@@ -37,7 +37,7 @@ const FORMATTER_SAMPLES: Record<
     endpoint: "management@vickery-hoa-demo.example",
     codeRef: "VICKERY-CCR-ART7-SEC4",
     content: `To: management@vickery-hoa-demo.example
-Subject: [CivicRoute Urgent] Entry Gate Arm Repair (VICKERY-CCR-ART7-SEC4)
+Subject: [SpotToFix Urgent] Entry Gate Arm Repair (VICKERY-CCR-ART7-SEC4)
 
 Location: Vickery Community Cul-de-Sac Entrance, Cumming, GA
 Policy Basis: HOA CC&R Article VII, Section 4 (Private Access Gates & Mailboxes).`,

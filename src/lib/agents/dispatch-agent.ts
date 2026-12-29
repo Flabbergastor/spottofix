@@ -104,7 +104,7 @@ export function runDispatchAgent(params: {
     const bodyLines = [
       `Hello ${params.entityName} Management,`,
       "",
-      `A resident submitted a ${priorityLabel.toLowerCase()} maintenance report inside your community boundary via CivicRoute.`,
+      `A resident submitted a ${priorityLabel.toLowerCase()} maintenance report inside your community boundary via SpotToFix.`,
       "",
       `Issue: ${params.vision.title}`,
       `Location: ${params.address} (${params.lat.toFixed(5)}, ${params.lng.toFixed(5)})`,
@@ -124,12 +124,12 @@ export function runDispatchAgent(params: {
       params.hasPhoto ? "Attachment: Field photo included with ticket record." : "",
       "",
       "Please confirm receipt and share an estimated repair window.",
-      "Submitted through CivicRoute.",
+      "Submitted through SpotToFix.",
     ].filter((line, idx, arr) => !(line === "" && arr[idx - 1] === ""));
 
     const payload: HoaEmailPayload = {
       to: params.endpoint,
-      subject: `[CivicRoute ${priorityLabel}] ${params.vision.title}${
+      subject: `[SpotToFix ${priorityLabel}] ${params.vision.title}${
         primaryClause ? ` (${primaryClause.code_ref})` : ""
       }`,
       body: bodyLines.join("\n"),

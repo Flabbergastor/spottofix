@@ -166,7 +166,7 @@ async function queryTigerLayer(
   try {
     const res = await fetch(url, {
       headers: {
-        "User-Agent": "CivicRoute/1.0 (us-civic-routing)",
+        "User-Agent": "SpotToFix/1.0 (us-civic-routing)",
         Accept: "application/json",
       },
       signal: controller.signal,

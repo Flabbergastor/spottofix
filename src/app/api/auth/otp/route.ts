@@ -12,8 +12,7 @@ import {
   verifyOtpChallenge,
 } from "@/lib/auth-session";
 import { sendBrevoAuthEmail } from "@/lib/brevo-auth";
-import { getSupabaseAdmin } from "@/lib/supabase";
-import type { UserRole } from "@/lib/types";
+import { resolveAccessForEmail } from "@/lib/resolve-access";
 
 export const dynamic = "force-dynamic";
 
@@ -85,30 +84,7 @@ export async function PUT(req: NextRequest) {
     );
   }
 
-  let role: UserRole = "resident";
-  let jurisdictionKey: string | null = null;
-  let verifiedAgency = false;
-
-  const supabase = getSupabaseAdmin();
-  if (supabase) {
-    const { data: invite } = await supabase
-      .from("admin_invites")
-      .select("id,role,jurisdiction_key")
-      .eq("email", email)
-      .is("used_at", null)
-      .gt("expires_at", new Date().toISOString())
-      .maybeSingle();
-
-    if (invite) {
-      role = invite.role as UserRole;
-      jurisdictionKey = invite.jurisdiction_key;
-      verifiedAgency = true;
-      await supabase
-        .from("admin_invites")
-        .update({ used_at: new Date().toISOString() })
-        .eq("id", invite.id);
-    }
-  }
+  const { role, jurisdictionKey, verifiedAgency } = await resolveAccessForEmail(email);
 
   const sessionPayload = {
     userId: deriveUserIdFromEmail(email),

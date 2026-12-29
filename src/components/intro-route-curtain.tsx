@@ -18,10 +18,10 @@ export function IntroRouteCurtain() {
     if (reduced) return;
 
     try {
-      if (window.sessionStorage.getItem("civicroute-intro-seen") === "1") {
+      if (window.sessionStorage.getItem("spottofix-intro-seen") === "1") {
         return;
       }
-      window.sessionStorage.setItem("civicroute-intro-seen", "1");
+      window.sessionStorage.setItem("spottofix-intro-seen", "1");
     } catch {
       return;
     }
@@ -84,7 +84,7 @@ export function IntroRouteCurtain() {
             y="2.5"
             width="43"
             height="43"
-            rx="10"
+            rx="11"
             stroke="#F7F5F0"
             strokeOpacity="0.4"
             strokeWidth="1.4"
@@ -92,58 +92,49 @@ export function IntroRouteCurtain() {
             className="cr-draw-path"
           />
           <path
-            d="M24 38V12.5"
+            d="M9 14V10.5C9 9.67 9.67 9 10.5 9H14M34 9H37.5C38.33 9 39 9.67 39 10.5V14M9 34V37.5C9 38.33 9.67 39 10.5 39H14M34 39H37.5C38.33 39 39 38.33 39 37.5V34"
             stroke="#F7F5F0"
-            strokeWidth="3.1"
-            strokeLinecap="round"
-            pathLength="1"
-            className="cr-draw-path"
-          />
-          <path
-            d="M20.2 15.8L24 11.8L27.8 15.8"
-            stroke="#F7F5F0"
-            strokeWidth="2.8"
+            strokeOpacity="0.55"
+            strokeWidth="1.8"
             strokeLinecap="round"
             strokeLinejoin="round"
             pathLength="1"
             className="cr-draw-path"
-            style={{ animationDelay: "180ms" }}
+            style={{ animationDelay: "120ms" }}
           />
           <path
-            d="M24 26.5C24 22.5 19.5 21 14.5 19.5M16.5 16.5L13.2 19.1L15.4 22.7"
+            d="M24 10C17.65 10 12.5 15.02 12.5 21.2C12.5 28.6 21.15 35.55 23.3 37.2C23.72 37.52 24.28 37.52 24.7 37.2C26.85 35.55 35.5 28.6 35.5 21.2C35.5 15.02 30.35 10 24 10Z"
             stroke="#F7F5F0"
-            strokeWidth="2.6"
+            strokeWidth="2.4"
             strokeLinecap="round"
             strokeLinejoin="round"
             pathLength="1"
             className="cr-draw-path"
-            style={{ animationDelay: "260ms" }}
-          />
-          <path
-            d="M24 26.5C24 22.5 28.5 21 33.5 19.5M31.5 16.5L34.8 19.1L32.6 22.7"
-            stroke="#F7F5F0"
-            strokeWidth="2.6"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            pathLength="1"
-            className="cr-draw-path"
-            style={{ animationDelay: "340ms" }}
+            style={{ animationDelay: "220ms" }}
           />
           <circle
             cx="24"
-            cy="25.5"
-            r="3.8"
+            cy="21"
+            r="7.4"
             fill="#F07B56"
-            stroke="#145A46"
-            strokeWidth="1.6"
             className="cr-badge-pop"
-            style={{ animationDelay: "480ms", opacity: 0 }}
+            style={{ animationDelay: "420ms", opacity: 0 }}
+          />
+          <path
+            d="M20.3 21.2L22.9 23.8L28 18.4"
+            stroke="#145A46"
+            strokeWidth="2.6"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            pathLength="1"
+            className="cr-draw-path"
+            style={{ animationDelay: "520ms" }}
           />
         </svg>
 
         <div className="space-y-2">
           <div className="text-2xl sm:text-3xl font-bold tracking-tight">
-            CivicRoute
+            SpotToFix
           </div>
           <div className="mx-auto h-px w-48 bg-[#F7F5F0]/25 overflow-hidden">
             <div
@@ -155,7 +146,7 @@ export function IntroRouteCurtain() {
             />
           </div>
           <div className="font-mono text-[11px] tracking-[0.16em] uppercase text-[#F7F5F0]/80 cr-tabular">
-            34.2073°N 84.1402°W · Cumming, GA
+            Nationwide US Issue Routing
           </div>
         </div>
 

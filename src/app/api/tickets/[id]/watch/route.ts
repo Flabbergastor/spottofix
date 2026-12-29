@@ -66,18 +66,18 @@ export async function POST(
         },
         body: JSON.stringify({
           sender: {
-            name: "CivicRoute",
+            name: "SpotToFix",
             email: env.brevoSenderEmail || "hellonatrik@gmail.com",
           },
           to: [{ email }],
-          subject: `[CivicRoute] Tracking link for ${ticket.ticket_code}`,
+          subject: `[SpotToFix] Tracking link for ${ticket.ticket_code}`,
           htmlContent: `<div style="font-family:system-ui,sans-serif;line-height:1.5;color:#172026">
             <h2 style="margin:0 0 8px">Tracking ${ticket.ticket_code}</h2>
             <p style="margin:0 0 12px">You'll receive updates for <strong>${ticket.title}</strong> (${ticket.address}).</p>
             <p style="margin:0 0 16px">Assigned office: <strong>${ticket.routed_entity_name}</strong></p>
             <a href="${trackUrl}" style="display:inline-block;padding:10px 18px;border-radius:8px;background:#145A46;color:#fff;text-decoration:none;font-weight:600">View live report status</a>
           </div>`,
-          tags: ["civicroute-watch"],
+          tags: ["spottofix-watch"],
         }),
       });
       emailed = res.ok;

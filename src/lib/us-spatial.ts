@@ -30,7 +30,7 @@ export interface ViewportBounds {
   zoom: number;
 }
 
-const USER_AGENT = "CivicRoute/1.0 (us-civic-routing)";
+const USER_AGENT = "SpotToFix/1.0 (us-civic-routing)";
 const CACHE_TTL_MS = 5 * 60 * 1000;
 const STATES_CACHE_TTL_MS = 60 * 60 * 1000;
 const MAX_CACHE_ENTRIES = 160;

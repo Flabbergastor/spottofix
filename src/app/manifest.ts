@@ -2,10 +2,10 @@ import type { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "CivicRoute | Civic Issue Triage & Jurisdiction Routing",
-    short_name: "CivicRoute",
+    name: "SpotToFix | Local Issue Reporting & Routing",
+    short_name: "SpotToFix",
     description:
-      "Photo-to-jurisdiction civic reporting anchored on Cumming and Forsyth County using PostGIS boundaries, Gemini 2.5 Flash vision, and pgvector policy routing.",
+      "Snap a photo and pin a local street, park, or utility issue anywhere in the US. SpotToFix matches the right local office and tracks neighbor confirmations.",
     start_url: "/",
     display: "standalone",
     background_color: "#F7F5F0",

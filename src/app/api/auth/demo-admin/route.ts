@@ -6,7 +6,7 @@ export const dynamic = "force-dynamic";
 export async function POST() {
   const payload = {
     userId: "demo-judge-admin",
-    email: "guest@civicroute.local",
+    email: "guest@spottofix.local",
     fullName: "Guest Municipal Ops Reviewer",
     role: "super_admin" as const,
     jurisdictionKey: null,

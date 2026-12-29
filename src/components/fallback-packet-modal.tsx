@@ -26,7 +26,7 @@ function buildPhoneScript(data: FallbackPacketData): string {
       ? ` (GPS: ${data.lat.toFixed(5)}, ${data.lng.toFixed(5)})`
       : "";
   const cite = data.citation ? ` This falls under ${data.citation}.` : "";
-  return `Hello, I'm calling to report a maintenance issue ${loc}${coords}: ${data.title}.${cite} I have a reference ID (${data.ticketCode}) and photo evidence prepared through CivicRoute. Could you confirm which crew or department handles this repair and share a tracking number? Thank you.`;
+  return `Hello, I'm calling to report a maintenance issue ${loc}${coords}: ${data.title}.${cite} I have a reference ID (${data.ticketCode}) and photo evidence prepared through SpotToFix. Could you confirm which crew or department handles this repair and share a tracking number? Thank you.`;
 }
 
 function buildMailtoHref(data: FallbackPacketData, origin: string): string {
@@ -34,11 +34,11 @@ function buildMailtoHref(data: FallbackPacketData, origin: string): string {
     typeof data.lat === "number" && typeof data.lng === "number"
       ? `${data.lat.toFixed(5)}, ${data.lng.toFixed(5)}`
       : "See attached link";
-  const subject = `[CivicRoute ${data.ticketCode}] ${data.title}`;
+  const subject = `[SpotToFix ${data.ticketCode}] ${data.title}`;
   const body = [
     `Hello ${data.entityName},`,
     "",
-    `I am reporting the following issue verified via CivicRoute:`,
+    `I am reporting the following issue verified via SpotToFix:`,
     `- Issue: ${data.title}`,
     `- Reference: ${data.ticketCode}`,
     `- Location: ${data.address}`,

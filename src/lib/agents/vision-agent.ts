@@ -141,7 +141,7 @@ export async function runVisionAgent(params: {
     try {
       const result = await generateText({
         model: VISION_MODEL_GATEWAY,
-        maxOutputTokens: 380,
+        maxOutputTokens: 900,
         output: Output.object({ schema: VisionAgentGatewaySchema }),
         messages: [
           {
@@ -189,7 +189,7 @@ export async function runVisionAgent(params: {
         },
       ],
       config: {
-        maxOutputTokens: 380,
+        maxOutputTokens: 900,
         responseMimeType: "application/json",
         responseSchema: {
           type: Type.OBJECT,
@@ -301,7 +301,7 @@ export async function verifyBeforeAfterFix(params: {
     try {
       const result = await generateText({
         model: VISION_MODEL_GATEWAY,
-        maxOutputTokens: 220,
+        maxOutputTokens: 500,
         output: Output.object({ schema: ResolutionVerdictGatewaySchema }),
         messages: [
           {

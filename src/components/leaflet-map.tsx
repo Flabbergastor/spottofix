@@ -136,7 +136,7 @@ function formatBoundaryLabel(entityType: string): string {
 
 function pinIcon(color: string, label: string, dropAnimate = false, burst = false) {
   return L.divIcon({
-    className: "civicroute-marker",
+    className: "spottofix-marker",
     html: `<div class="cr-marker-inner${dropAnimate ? " cr-pin-drop" : ""}${burst ? " cr-marker-burst" : ""}" style="position:relative;width:28px;height:28px;">${
       dropAnimate ? `<span class="cr-pin-ripple" aria-hidden="true"></span>` : ""
     }<div style="width:28px;height:28px;border-radius:50% 50% 50% 0;background:${color};border:2px solid #FFFFFF;transform:rotate(-45deg);box-shadow:0 2px 6px rgba(0,0,0,0.3);display:flex;align-items:center;justify-content:center;"><span style="transform:rotate(45deg);color:#FFFFFF;font-size:11px;font-weight:700;font-family:Public Sans,sans-serif;">${label}</span></div></div>`,

@@ -1,5 +1,5 @@
 {
-  "name": "civicroute",
+  "name": "spottofix",
   "version": "0.1.0",
   "private": true,
   "description": "Civic issue triage and jurisdiction routing with PostGIS boundaries, pgvector ordinance RAG, semantic deduplication, and multi-agent Gemini dispatch.",

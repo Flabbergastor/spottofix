@@ -10,7 +10,7 @@ export const DEFAULT_USER_LOCATION: UserLocationState = {
   label: "Cumming, GA",
 };
 
-const STORAGE_KEY = "civicroute:user-location";
+const STORAGE_KEY = "spottofix:user-location";
 
 export function loadUserLocation(): UserLocationState {
   if (typeof window === "undefined") return DEFAULT_USER_LOCATION;

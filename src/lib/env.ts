@@ -8,11 +8,11 @@ export function getEnvConfig() {
   const brevoSenderEmail =
     process.env.BREVO_SENDER_EMAIL?.trim() || "hellonatrik@gmail.com";
   const brevoSenderName =
-    process.env.BREVO_SENDER_NAME?.trim() || "CivicRoute Dispatch";
+    process.env.BREVO_SENDER_NAME?.trim() || "SpotToFix Dispatch";
   const resendApiKey = process.env.RESEND_API_KEY?.trim() || "";
   const dispatchTestEmail = process.env.DISPATCH_TEST_EMAIL?.trim() || "";
   const resendFromEmail =
-    process.env.RESEND_FROM_EMAIL?.trim() || "CivicRoute Dispatch <onboarding@resend.dev>";
+    process.env.RESEND_FROM_EMAIL?.trim() || "SpotToFix Dispatch <onboarding@resend.dev>";
 
   const missingVars: string[] = [];
   if (!supabaseUrl) missingVars.push("NEXT_PUBLIC_SUPABASE_URL");

@@ -30,13 +30,13 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  title: "CivicRoute | Civic Issue Triage & Jurisdiction Routing",
+  title: "SpotToFix | Local Issue Reporting & Routing",
   description:
-    "Photo-to-jurisdiction civic reporting using PostGIS boundary polygons, Gemini vision triage, pgvector ordinance RAG, and semantic deduplication.",
+    "Snap a photo and pin a local street, park, or utility issue anywhere in the US. SpotToFix matches the right local office and tracks neighbor confirmations.",
   appleWebApp: {
     capable: true,
     statusBarStyle: "default",
-    title: "CivicRoute",
+    title: "SpotToFix",
   },
   icons: {
     icon: [
@@ -50,7 +50,7 @@ export const metadata: Metadata = {
 const themeInitScript = `
 (function() {
   try {
-    var saved = window.localStorage.getItem('civicroute-theme');
+    var saved = window.localStorage.getItem('spottofix-theme') || window.localStorage.getItem('civicroute-theme');
     var theme = saved === 'dark' ? 'dark' : 'light';
     document.documentElement.setAttribute('data-theme', theme);
   } catch (e) {

@@ -10,7 +10,7 @@ import {
 import { AnimatedThemeToggle } from "./animated-theme-toggle";
 import { BackToTop } from "./back-to-top";
 import {
-  CivicRouteMark,
+  SpotToFixMark,
   IconAdmin,
   IconClose,
   IconDirections,
@@ -204,15 +204,15 @@ export function AppShell({ children }: { children: ReactNode }) {
           <Link
             href="/"
             className="group/brand flex items-center gap-2.5 min-h-[44px] pr-2 rounded-full shrink-0 focus-visible:outline-offset-2"
-            aria-label="CivicRoute home"
+            aria-label="SpotToFix home"
           >
-            <CivicRouteMark className="cr-logo-tilt h-9 w-9 shrink-0" />
+            <SpotToFixMark className="cr-logo-tilt h-9 w-9 shrink-0" />
             <div className="min-w-0 leading-tight">
               <span className="block text-[15px] font-bold tracking-tight text-[var(--ink)]">
-                CivicRoute
+                SpotToFix
               </span>
               <span className="hidden min-[1100px]:block text-[10px] font-medium text-[var(--muted)]">
-                US Civic Routing
+                US Local Reporting
               </span>
             </div>
           </Link>
@@ -396,13 +396,13 @@ export function AppShell({ children }: { children: ReactNode }) {
         <div className="cr-footer-grid mx-auto max-w-6xl px-4 sm:px-6 py-8 sm:py-10 text-sm">
           <div className="space-y-3">
             <div className="flex items-center gap-2.5">
-              <CivicRouteMark className="w-7 h-7 shrink-0" />
+              <SpotToFixMark className="w-7 h-7 shrink-0" />
               <span className="text-[15px] font-bold tracking-tight text-[var(--ink)]">
-                CivicRoute
+                SpotToFix
               </span>
             </div>
             <p className="text-xs leading-relaxed text-[var(--muted)] max-w-sm">
-              CivicRoute is an independent reporting helper for US communities.
+              SpotToFix is an independent reporting helper for US communities.
               For emergencies such as downed power lines or active hazards, call 911.
             </p>
             <Link

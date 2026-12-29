@@ -298,7 +298,7 @@ export function AdminPortal() {
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
-    a.download = `civicroute-ops-export-${new Date().toISOString().slice(0, 10)}.csv`;
+    a.download = `spottofix-ops-export-${new Date().toISOString().slice(0, 10)}.csv`;
     a.click();
     URL.revokeObjectURL(url);
   };

@@ -5,7 +5,7 @@ import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 import { EASE_SMOOTH, SPRING_LAYOUT } from "@/lib/ease";
 import {
-  CivicRouteMark,
+  SpotToFixMark,
   IconCheck,
   IconInstall,
   IconPin,
@@ -34,7 +34,7 @@ const GUIDE_CONTENT: Record<
     browserHint: "Apple requires Safari for Home Screen standalone install.",
     steps: [
       {
-        title: "Open CivicRoute in Safari and tap Share",
+        title: "Open SpotToFix in Safari and tap Share",
         detail:
           "Tap the square-with-arrow Share icon in Safari's bottom toolbar (top toolbar on iPad).",
         phoneCaption: "Safari toolbar > Share button",
@@ -48,8 +48,8 @@ const GUIDE_CONTENT: Record<
       {
         title: "Confirm Add to launch standalone",
         detail:
-          "Tap Add in the top-right corner. CivicRoute launches full-screen from your Home Screen and enables the quick Google Maps shortcut in the bottom dock.",
-        phoneCaption: "Home Screen > CivicRoute standalone",
+          "Tap Add in the top-right corner. SpotToFix launches full-screen from your Home Screen and enables the quick Google Maps shortcut in the bottom dock.",
+        phoneCaption: "Home Screen > SpotToFix standalone",
       },
     ],
   },
@@ -61,45 +61,45 @@ const GUIDE_CONTENT: Record<
       {
         title: "Open Chrome menu or tap Install below",
         detail:
-          "If Chrome offers the native install prompt, tap Install CivicRoute App right on this page. Otherwise tap the three-dot menu.",
+          "If Chrome offers the native install prompt, tap Install SpotToFix App right on this page. Otherwise tap the three-dot menu.",
         phoneCaption: "Chrome menu (three dots) or prompt",
       },
       {
         title: "Select Add to Home screen / Install app",
         detail:
-          "Confirm the prompt so Android packages CivicRoute with its street-sign shield icon and standalone launch bar.",
+          "Confirm the prompt so Android packages SpotToFix with its green pin-and-check app icon and standalone launch bar.",
         phoneCaption: "Menu > Install app",
       },
       {
         title: "Open from your app drawer",
         detail:
-          "Launch CivicRoute directly from your Home Screen or drawer. The bottom dock automatically swaps Install for one-tap Google Maps directions.",
-        phoneCaption: "App drawer > CivicRoute",
+          "Launch SpotToFix directly from your Home Screen or drawer. The bottom dock automatically swaps Install for one-tap Google Maps directions.",
+        phoneCaption: "App drawer > SpotToFix",
       },
     ],
   },
   desktop: {
     tab: "Desktop",
     label: "Chrome / Edge on macOS or Windows",
-    browserHint: "Keep CivicRoute pinned as a standalone dispatch window.",
+    browserHint: "Keep SpotToFix pinned as a standalone dispatch window.",
     steps: [
       {
         title: "Click the install icon in the address bar",
         detail:
-          "Look for the monitor-with-down-arrow icon on the right side of Chrome or Edge's URL bar, or click Install CivicRoute App below.",
+          "Look for the monitor-with-down-arrow icon on the right side of Chrome or Edge's URL bar, or click Install SpotToFix App below.",
         phoneCaption: "Address bar > Install icon",
       },
       {
         title: "Confirm the desktop app window",
         detail:
-          "Click Install. CivicRoute opens in its own compact window with no browser tab clutter.",
-        phoneCaption: "Dialog > Install CivicRoute",
+          "Click Install. SpotToFix opens in its own compact window with no browser tab clutter.",
+        phoneCaption: "Dialog > Install SpotToFix",
       },
       {
         title: "Pin to your dock or taskbar",
         detail:
           "Keep it one click away for field verification, community map monitoring, and Verification Queue reviews.",
-        phoneCaption: "Dock / Taskbar > CivicRoute",
+        phoneCaption: "Dock / Taskbar > SpotToFix",
       },
     ],
   },
@@ -187,7 +187,7 @@ export function InstallGuide() {
     const res = await installPrompt.userChoice;
     setInstallOutcome(
       res.outcome === "accepted"
-        ? "CivicRoute installed. Launch it from your Home Screen or app launcher."
+        ? "SpotToFix installed. Launch it from your Home Screen or app launcher."
         : "Install prompt dismissed. You can install anytime using the steps below."
     );
     setInstallPrompt(null);
@@ -213,7 +213,7 @@ export function InstallGuide() {
       <section className="flex flex-col gap-3 border-b border-[var(--border)] pb-5 sm:flex-row sm:items-end sm:justify-between">
         <div className="space-y-1.5">
           <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-[var(--ink)]">
-            Add CivicRoute to your phone
+            Add SpotToFix to your phone
           </h1>
           <p className="max-w-2xl text-sm text-[var(--muted)]">
             Launch full-screen with faster camera reporting and a quick Google Maps shortcut
@@ -239,7 +239,7 @@ export function InstallGuide() {
         >
           <IconCheck className="w-4 h-4 shrink-0" />
           <span>
-            CivicRoute is already running in standalone app mode. The bottom mobile dock now displays your quick Google Maps Directions shortcut.
+            SpotToFix is already running in standalone app mode. The bottom mobile dock now displays your quick Google Maps Directions shortcut.
           </span>
         </div>
       )}
@@ -251,7 +251,7 @@ export function InstallGuide() {
               One-tap browser install available
             </div>
             <p className="text-xs text-[var(--muted)]">
-              Your browser supports direct installation of CivicRoute.
+              Your browser supports direct installation of SpotToFix.
             </p>
           </div>
           <button
@@ -260,7 +260,7 @@ export function InstallGuide() {
             className="inline-flex min-h-[44px] items-center gap-2 rounded-lg bg-[var(--brand)] px-5 text-sm font-semibold text-[var(--brand-fg)] hover:bg-[var(--brand-hover)]"
           >
             <IconInstall className="w-4 h-4" />
-            <span>Install CivicRoute app</span>
+            <span>Install SpotToFix app</span>
           </button>
         </div>
       )}
@@ -352,7 +352,7 @@ export function InstallGuide() {
                   className="flex flex-col items-center gap-4"
                 >
                   <div className="flex flex-col items-center gap-2">
-                    <CivicRouteMark className="w-12 h-12" />
+                    <SpotToFixMark className="w-12 h-12" />
                     <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-[var(--brand)]">
                       Step {activeStep + 1} of 3
                     </span>

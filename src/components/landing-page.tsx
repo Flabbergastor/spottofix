@@ -26,7 +26,7 @@ const JOURNEY_STEPS = [
     step: "Step 2",
     title: "Check which office handles it",
     detail:
-      "CivicRoute checks whether the spot belongs to your city, county, state DOT, a utility company, or a neighborhood HOA anywhere in the US, and flags if a neighbor already reported it nearby.",
+      "SpotToFix checks whether the spot belongs to your city, county, state DOT, a utility company, or a neighborhood HOA anywhere in the US, and flags if a neighbor already reported it nearby.",
     note: "Borderline locations pause for review.",
   },
   {
@@ -57,7 +57,7 @@ export function LandingPage() {
 
       <SurveySeam label="01 / Process" />
 
-      {/* How CivicRoute works */}
+      {/* How SpotToFix works */}
       <section
         id="how-it-works"
         aria-labelledby="how-it-works-heading"
@@ -69,7 +69,7 @@ export function LandingPage() {
             className="text-2xl sm:text-3xl font-bold tracking-tight text-[var(--ink)]"
           >
             <TextReveal
-              text="How CivicRoute works"
+              text="How SpotToFix works"
               as="span"
               whileInView
               once
@@ -347,7 +347,7 @@ export function LandingPage() {
           </h2>
           <p className="text-sm text-[var(--muted)] leading-relaxed">
             File a new report with a photo, check the neighborhood map to confirm an open
-            issue nearby, or add CivicRoute to your phone home screen for quicker reporting.
+            issue nearby, or add SpotToFix to your phone home screen for quicker reporting.
           </p>
         </div>
 

@@ -13,8 +13,8 @@ export interface RecentAddressSearch {
   savedAt: string;
 }
 
-const DRAFT_KEY = "civicroute-field-draft-v1";
-const RECENT_SEARCHES_KEY = "civicroute-recent-searches-v1";
+const DRAFT_KEY = "spottofix-field-draft-v1";
+const RECENT_SEARCHES_KEY = "spottofix-recent-searches-v1";
 const MAX_RECENT = 5;
 
 export function saveFieldDraft(draft: FieldDraft): void {

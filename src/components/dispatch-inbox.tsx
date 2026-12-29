@@ -972,7 +972,7 @@ export function DispatchInbox() {
                         entity_name: ticket.routed_entity_name,
                         entity_type: ticket.routed_entity_type,
                         contact_channel: ticket.dispatch_format,
-                        contact_endpoint: "review-queue@civicroute.local",
+                        contact_endpoint: "review-queue@spottofix.local",
                         spatial_evidence: "Primary area match",
                         policy_basis: ticket.cited_clauses?.[0]?.code_ref || "Manual review",
                         rationale: ticket.routing_reason,

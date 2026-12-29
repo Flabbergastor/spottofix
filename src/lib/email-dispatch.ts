@@ -46,7 +46,7 @@ function buildEmailContent(params: SendDispatchEmailParams): {
   textContent: string;
   htmlContent: string;
 } {
-  const prefix = params.verified ? "CivicRoute Verified" : "CivicRoute";
+  const prefix = params.verified ? "SpotToFix Verified" : "SpotToFix";
   const subject =
     typeof params.payload.subject === "string" && !params.verified
       ? params.payload.subject
@@ -146,7 +146,7 @@ function buildEmailContent(params: SendDispatchEmailParams): {
           </div>
           ${magicHtmlBlock}
           <p style="margin:18px 0 0;font-size:12px;color:#49555D;line-height:1.5;">
-            Sent to your configured test dispatch inbox by CivicRoute so demo reports never email live municipal or HOA offices.
+            Sent to your configured test dispatch inbox by SpotToFix so demo reports never email live municipal or HOA offices.
           </p>
         </td>
       </tr>
@@ -158,9 +158,9 @@ function buildEmailContent(params: SendDispatchEmailParams): {
 }
 
 /**
- * Sends a CivicRoute-branded transactional email via Brevo (preferred) or
+ * Sends a SpotToFix-branded transactional email via Brevo (preferred) or
  * Resend (secondary fallback) to the configured DISPATCH_TEST_EMAIL inbox.
- * Tagged with ["civicroute", channel] so shared Brevo logs stay separate from BeeHood.
+ * Tagged with ["spottofix", channel] so shared Brevo logs stay separate from BeeHood.
  */
 export async function sendDispatchEmail(
   params: SendDispatchEmailParams
@@ -186,7 +186,7 @@ export async function sendDispatchEmail(
           subject,
           htmlContent,
           textContent,
-          tags: ["civicroute", params.channel],
+          tags: ["spottofix", params.channel],
         }),
       });
 

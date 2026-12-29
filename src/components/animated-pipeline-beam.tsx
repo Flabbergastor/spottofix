@@ -12,7 +12,7 @@ interface AnimatedPipelineBeamProps {
 /**
  * Interactive SVG + node beam diagram inspired by @dillionverma/animated-beam,
  * @abushaidislam7/animated-beam-integration, and @dharunkumar290/animated-beam.
- * Visualizes CivicRoute's deterministic PostGIS -> Vision -> Policy RAG ->
+ * Visualizes SpotToFix's deterministic PostGIS -> Vision -> Policy RAG ->
  * Dedupe pipeline flowing into City 311, HOA CC&R, or GDOT / Utility outputs.
  * Includes a pause control (R-39) and respects prefers-reduced-motion.
  */

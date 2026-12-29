@@ -48,7 +48,7 @@ function AnimatedCheckIcon({ delay }: { delay: number }) {
 }
 
 /**
- * Kid-simple, animated step-by-step timeline explaining how CivicRoute checked a report.
+ * Kid-simple, animated step-by-step timeline explaining how SpotToFix checked a report.
  */
 export function ExecutionTimeline({
   items,
@@ -286,7 +286,7 @@ export function traceToTimelineItems(trace: AgentTraceStep[]): TimelineItem[] {
           ? `Your note is ready for ${office} so the right crew knows where to go.`
           : "Your note is ready for the right local team so they know where to go.",
       extra:
-        "Once enough neighbors confirm a report, CivicRoute shares it with that team automatically.",
+        "Once enough neighbors confirm a report, SpotToFix shares it with that team automatically.",
       status: needsCheck ? "warning" : "ok",
     });
   }

@@ -47,7 +47,7 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
   const applyTheme = useCallback((next: Theme) => {
     document.documentElement.setAttribute("data-theme", next);
     try {
-      window.localStorage.setItem("civicroute-theme", next);
+      window.localStorage.setItem("spottofix-theme", next);
     } catch {
       // Storage unavailable in private contexts
     }

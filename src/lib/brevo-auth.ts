@@ -31,7 +31,7 @@ async function postBrevoEmail(payload: {
         Accept: "application/json",
       },
       body: JSON.stringify({
-        sender: { name: "CivicRoute", email: senderEmail },
+        sender: { name: "SpotToFix", email: senderEmail },
         to: [{ email: payload.to }],
         subject: payload.subject,
         textContent: payload.textContent,
@@ -70,16 +70,16 @@ export async function sendBrevoAuthEmail(params: {
 
   const htmlContent = `
     <div style="font-family:Public Sans,system-ui,-apple-system,sans-serif;max-width:520px;margin:0 auto;padding:24px;color:#172026;background:#f7f5f0;border:1px solid #c6c1b5;border-radius:12px;">
-      <div style="font-size:13px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:#145A46;margin-bottom:8px;">CivicRoute</div>
-      <h1 style="font-size:20px;line-height:1.25;margin:0 0 12px;">Your CivicRoute sign-in code</h1>
+      <div style="font-size:13px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:#145A46;margin-bottom:8px;">SpotToFix</div>
+      <h1 style="font-size:20px;line-height:1.25;margin:0 0 12px;">Your SpotToFix sign-in code</h1>
       <p style="font-size:14px;line-height:1.5;color:#49555d;margin:0 0 18px;">
-        Enter this 6-digit code in CivicRoute, or click the button below to sign in instantly. This link and code expire in 15 minutes.
+        Enter this 6-digit code in SpotToFix, or click the button below to sign in instantly. This link and code expire in 15 minutes.
       </p>
       <div style="font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:28px;font-weight:700;letter-spacing:0.22em;text-align:center;padding:14px 16px;background:#ffffff;border:1px solid #c6c1b5;border-radius:8px;color:#172026;margin:0 0 18px;">
         ${safeCode}
       </div>
       <a href="${safeUrl}" style="display:inline-block;background:#145A46;color:#ffffff;text-decoration:none;font-size:14px;font-weight:600;padding:12px 22px;border-radius:8px;">
-        Sign in to CivicRoute
+        Sign in to SpotToFix
       </a>
       <p style="font-size:12px;color:#49555d;margin:18px 0 0;">
         If you did not request this sign-in email, you can safely ignore it.
@@ -88,7 +88,7 @@ export async function sendBrevoAuthEmail(params: {
   `;
 
   const textContent = [
-    "Your CivicRoute sign-in code",
+    "Your SpotToFix sign-in code",
     "",
     `Code: ${params.code}`,
     "",
@@ -100,10 +100,10 @@ export async function sendBrevoAuthEmail(params: {
 
   return postBrevoEmail({
     to: params.to,
-    subject: `${params.code} is your CivicRoute sign-in code`,
+    subject: `${params.code} is your SpotToFix sign-in code`,
     textContent,
     htmlContent,
-    tags: ["civicroute-auth"],
+    tags: ["spottofix-auth"],
   });
 }
 
@@ -125,10 +125,10 @@ export async function sendBrevoAccessRequestEmail(params: {
 
   const htmlContent = `
     <div style="font-family:Public Sans,system-ui,-apple-system,sans-serif;max-width:520px;margin:0 auto;padding:24px;color:#172026;background:#f7f5f0;border:1px solid #c6c1b5;border-radius:12px;">
-      <div style="font-size:13px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:#145A46;margin-bottom:8px;">CivicRoute</div>
+      <div style="font-size:13px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:#145A46;margin-bottom:8px;">SpotToFix</div>
       <h1 style="font-size:19px;line-height:1.25;margin:0 0 12px;">Agency access request received</h1>
       <p style="font-size:14px;line-height:1.5;color:#49555d;margin:0 0 14px;">
-        Hi ${escapeHtml(params.fullName)}, we received your request to access the CivicRoute agency portal.
+        Hi ${escapeHtml(params.fullName)}, we received your request to access the SpotToFix agency portal.
       </p>
       <ul style="font-size:13px;line-height:1.6;padding-left:18px;margin:0 0 16px;color:#172026;">
         <li><strong>Organization:</strong> ${escapeHtml(params.organization)}</li>
@@ -146,7 +146,7 @@ export async function sendBrevoAccessRequestEmail(params: {
   const textContent = [
     `Hi ${params.fullName},`,
     "",
-    "We received your request to access the CivicRoute agency portal.",
+    "We received your request to access the SpotToFix agency portal.",
     `Organization: ${params.organization}`,
     `Role type: ${params.accountCategory}`,
     `Jurisdiction scope: ${params.jurisdictionLabel}`,
@@ -158,9 +158,9 @@ export async function sendBrevoAccessRequestEmail(params: {
 
   return postBrevoEmail({
     to: params.to,
-    subject: `CivicRoute agency access request received (${params.organization})`,
+    subject: `SpotToFix agency access request received (${params.organization})`,
     textContent,
     htmlContent,
-    tags: ["civicroute-auth", "civicroute-access-request"],
+    tags: ["spottofix-auth", "spottofix-access-request"],
   });
 }

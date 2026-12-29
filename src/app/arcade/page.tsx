@@ -3,8 +3,8 @@ import Link from "next/link";
 import { PotholePatrolGame } from "@/components/pothole-patrol-game";
 
 export const metadata: Metadata = {
-  title: "Road Crew Arcade | CivicRoute",
-  description: "Hidden break-room mini-game inside CivicRoute.",
+  title: "Road Crew Arcade | SpotToFix",
+  description: "Hidden break-room mini-game inside SpotToFix.",
 };
 
 export default function ArcadePage() {

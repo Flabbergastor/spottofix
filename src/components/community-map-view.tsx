@@ -359,7 +359,7 @@ export function CommunityMapView() {
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
-    a.download = `civicroute-workorder-${area.toLowerCase().replace(/[^a-z0-9]+/g, "-")}.csv`;
+    a.download = `spottofix-workorder-${area.toLowerCase().replace(/[^a-z0-9]+/g, "-")}.csv`;
     a.click();
     URL.revokeObjectURL(url);
     setConfirmNotice(
@@ -520,7 +520,7 @@ export function CommunityMapView() {
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
-    a.download = `civicroute-city-ops-${new Date().toISOString().slice(0, 10)}.csv`;
+    a.download = `spottofix-city-ops-${new Date().toISOString().slice(0, 10)}.csv`;
     a.click();
     URL.revokeObjectURL(url);
   };
